@@ -53,9 +53,13 @@ enum AgentCatalog {
 
     /// Apps that drive other agents. Work by an agent they launched, including
     /// what a Claude Code session writes to its transcript, is credited to the
-    /// app, so Codex running inside T3 Code shows up as T3 Code.
+    /// app, so Codex running inside T3 Code shows up as T3 Code. Orca runs its
+    /// agents under a separate "Orca Agents" daemon; the prefix is
+    /// case-sensitive so its `orca-provider-exec` wrapper and other apps'
+    /// `orca-*` helpers don't count.
     static let hosts: [(prefix: String, name: String)] = [
         ("T3 Code", "T3 Code"),
+        ("Orca", "Orca"),
     ]
 
     /// Share of one CPU core an agent must use to count as working.
